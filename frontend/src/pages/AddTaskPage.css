@@ -1,0 +1,113 @@
+.add-task-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.add-task-header {
+  margin-bottom: var(--spacing-6);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  margin-bottom: var(--spacing-4);
+}
+
+.back-link:hover {
+  color: var(--color-primary);
+  transform: translateX(-2px);
+}
+
+.add-task-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-primary), var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-2);
+  line-height: 1.2;
+}
+
+.add-task-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.add-task-card {
+  padding: var(--spacing-8);
+  box-shadow: var(--shadow-md);
+}
+
+.required-star {
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.char-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.char-count-warn {
+  color: var(--color-danger);
+}
+
+.char-count-ok {
+  color: var(--color-success);
+}
+
+.input-error {
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.add-task-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  justify-content: flex-end;
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border-color);
+  margin-top: var(--spacing-2);
+}
+
+@media (max-width: 640px) {
+  .add-task-card {
+    padding: var(--spacing-5);
+  }
+
+  .add-task-actions {
+    flex-direction: column-reverse;
+  }
+
+  .add-task-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
