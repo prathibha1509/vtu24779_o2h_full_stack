@@ -40,14 +40,14 @@ describe("TaskCard Component", () => {
     render(
       <TaskCard task={pendingTask} onComplete={vi.fn()} onDelete={vi.fn()} />
     );
-    expect(screen.getByText(/Complete/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Complete/i })).toBeInTheDocument();
   });
 
   it("does not show Complete button for completed tasks", () => {
     render(
       <TaskCard task={completedTask} onComplete={vi.fn()} onDelete={vi.fn()} />
     );
-    expect(screen.queryByText(/Complete/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Complete/i })).not.toBeInTheDocument();
   });
 
   it("calls onComplete when Complete button is clicked", () => {
@@ -55,7 +55,7 @@ describe("TaskCard Component", () => {
     render(
       <TaskCard task={pendingTask} onComplete={mockComplete} onDelete={vi.fn()} />
     );
-    fireEvent.click(screen.getByText(/Complete/i));
+    fireEvent.click(screen.getByRole("button", { name: /Complete/i }));
     expect(mockComplete).toHaveBeenCalledWith("task123");
   });
 
